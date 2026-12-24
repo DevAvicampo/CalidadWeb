@@ -1,0 +1,21 @@
+# Datos de acceso a la base de datos
+CALIDADWEB/BACKEND/conexiones/credenciales.php
+
+# Archivos de depuración y logs (contienen datos de usuarios y firmas)
+debug*.txt
+error_log*
+*.log
+
+# Copias de la base de datos y respaldos
+*.sql
+*.bak
+*.zip
+*.rar
+
+# Variables de entorno
+.env
+
+# Archivos de Windows y del editor
+Thumbs.db
+desktop.ini
+.vscode/
