@@ -1,6 +1,8 @@
 <?php
 // Asegúrate de que la sesión esté iniciada para acceder a $_SESSION["iduser"]
-if (session_status() !== PHP_SESSION_ACTIVE) { session_start(); }
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
 $iduser = isset($_SESSION["iduser"]) ? htmlspecialchars($_SESSION["iduser"]) : 'No Ingresado';
 // SISTEMA DE PERMISOS - AGREGAR ESTAS LÍNEAS
 $usuario_actual = isset($_SESSION['usuario']) ? $_SESSION['usuario'] : null;
@@ -25,81 +27,81 @@ require_once __DIR__ . '/../../BACKEND/conexiones/permisos.php';
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/v/bs5/dt-1.11.5/datatables.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <script>
-    const esUsuarioAdmin = <?php echo ($es_admin === true) ? 'true' : 'false'; ?>;
-    const usuarioActualNombre = "<?php echo htmlspecialchars($usuario_actual); ?>";
+        const esUsuarioAdmin = <?php echo ($es_admin === true) ? 'true' : 'false'; ?>;
+        const usuarioActualNombre = "<?php echo htmlspecialchars($usuario_actual); ?>";
     </script>
 
 
     <style>
-    body {
-        background: linear-gradient(135deg, #ffcf4d 0%, #f8ae26 100%);
-        min-height: 100vh;
-        /* Para que el fondo cubra toda la pantalla */
-    }
+        body {
+            background: linear-gradient(135deg, #ffcf4d 0%, #f8ae26 100%);
+            min-height: 100vh;
+            /* Para que el fondo cubra toda la pantalla */
+        }
 
-    /* Estilos personalizados para el nuevo diseño */
-    .card-header-actions {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding-bottom: 0.5rem !important;
-    }
+        /* Estilos personalizados para el nuevo diseño */
+        .card-header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 0.5rem !important;
+        }
 
-    .reloj-container {
-        border: 2px solid white;
-        border-radius: 10px;
-        padding: 10px;
-        text-align: left;
-    }
+        .reloj-container {
+            border: 2px solid white;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: left;
+        }
 
-    .user-info {
-        /* Estilo tomado de tu modal, asegurando la consistencia visual */
-        font-size: 0.9rem;
-        text-shadow: 1px 1px 5px black;
-        text-decoration: underline;
-    }
+        .user-info {
+            /* Estilo tomado de tu modal, asegurando la consistencia visual */
+            font-size: 0.9rem;
+            text-shadow: 1px 1px 5px black;
+            text-decoration: underline;
+        }
 
-    /* Estilo para el contenedor general del formulario 95 que estaba oculto */
-    #roturaCondicion {
-        color: white;
-        display: block !important;
-        /* Asegura que se muestre */
-    }
+        /* Estilo para el contenedor general del formulario 95 que estaba oculto */
+        #roturaCondicion {
+            color: white;
+            display: block !important;
+            /* Asegura que se muestre */
+        }
 
-    /* Ajuste para los tabs dentro del card-body */
-    .card-body .nav-tabs {
-        margin-bottom: 0 !important;
-        /* Elimina el margen inferior extra si el body ya tiene padding */
-    }
+        /* Ajuste para los tabs dentro del card-body */
+        .card-body .nav-tabs {
+            margin-bottom: 0 !important;
+            /* Elimina el margen inferior extra si el body ya tiene padding */
+        }
 
-    .nav-tabs .nav-link.active {
-        background-color: rgb(255 138 55) !important;
-        /* naranja */
-        color: white !important;
-    }
+        .nav-tabs .nav-link.active {
+            background-color: rgb(255 138 55) !important;
+            /* naranja */
+            color: white !important;
+        }
 
-    .nav-tabs .nav-link {
-        background-color: #f0f0f0;
-        /* inactiva */
-        color: black;
-    }
+        .nav-tabs .nav-link {
+            background-color: #f0f0f0;
+            /* inactiva */
+            color: black;
+        }
     </style>
 </head>
 
 <body>
 
     <?php if (!empty($_SESSION['mensaje'])): ?>
-    <script>
-    window.swalData = {
-        title: <?= json_encode($_SESSION['tipo'] === 'success' ? 'Éxito' : 'Atención') ?>,
-        text: <?= json_encode($_SESSION['mensaje']) ?>,
-        icon: <?= json_encode($_SESSION['tipo']) ?>
-    };
-    </script>
+        <script>
+            window.swalData = {
+                title: <?= json_encode($_SESSION['tipo'] === 'success' ? 'Éxito' : 'Atención') ?>,
+                text: <?= json_encode($_SESSION['mensaje']) ?>,
+                icon: <?= json_encode($_SESSION['tipo']) ?>
+            };
+        </script>
     <?php
-    unset($_SESSION['mensaje'], $_SESSION['tipo'], $_SESSION['icon']);
-endif;
-?>
+        unset($_SESSION['mensaje'], $_SESSION['tipo'], $_SESSION['icon']);
+    endif;
+    ?>
 
     <div class="container-lg mt-5 mb-5">
         <form id="formControlMPC" method="POST" action="../../BACKEND/controller/FOR-S-CCI-12-02.php">
@@ -113,14 +115,12 @@ endif;
                             <div class="card-header">
                                 <ul class="nav nav-tabs" role="tablist">
                                     <li class="nav-item">
-                                        <a class="nav-link active" id="formato-tab" data-bs-toggle="tab" href="#formato"
-                                            role="tab">
+                                        <a class="nav-link active" id="formato-tab" data-bs-toggle="tab" href="#formato" role="tab">
                                             <i class='bx bx-edit'></i> FORMATO
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link" id="controlMateriaCarnica-tab" data-bs-toggle="tab"
-                                            href="#consultaMateriaCarnica" role="tab">
+                                        <a class="nav-link" id="controlMateriaCarnica-tab" data-bs-toggle="tab" href="#consultaMateriaCarnica" role="tab">
                                             <i class='bx bx-search'></i> CONSULTAR CONTROL
                                         </a>
                                     </li>
@@ -131,8 +131,7 @@ endif;
                                     <div class="tab-pane fade show active" id="formato" role="tabpanel">
                                         <div class="section-container mb-5">
                                             <div class="text-center mb-3">
-                                                <p class="mb-0"
-                                                    style="font-size: 20px; text-shadow: 10px 10px 10px rgba(0,0,0,0.3);">
+                                                <p class="mb-0" style="font-size: 20px; text-shadow: 10px 10px 10px rgba(0,0,0,0.3);">
                                                     <i class='bx bx-error'></i> NOTA: Para la verificación de "PRESENCIA
                                                     DE PLUMA" solo aplica a mpc de pollo; se deben tomar el 30% de
                                                     canastas aleatoriamente y verificar la presencia de pluma. En esta
@@ -140,13 +139,12 @@ endif;
                                                     pluma y si no evidencia indicar NE:No Evidencia
                                                 </p>
                                             </div>
-                                            <div class="row g-3 mt-5">
+                                            <div class="row g-3 mt-5 justify-content-center">
                                                 <div class="col-md-4 mt-5">
                                                     <label for="materiaPrima" class="form-label fw-bold">
                                                         <i class='bx bx-home'></i>MATERIA PRIMA
                                                     </label>
-                                                    <select class="form-select" name="materiaPrima" id="materiaPrima"
-                                                        required>
+                                                    <select class="form-select" name="materiaPrima" id="materiaPrima" required>
                                                         <option value="" selected hidden>Seleccione...</option>
                                                         <option value="Piel de pollo">Piel de Pollo</option>
                                                         <option value="Pasta Pollo">Pasta Pollo</option>
@@ -167,12 +165,11 @@ endif;
                                                             especial (grasa cerdo)</option>
                                                     </select>
                                                 </div>
-                                                <div class="col-md-2 mt-5">
+                                                <div class="col-md-3 mt-5">
                                                     <label for="proveedor" class="form-label fw-bold">
                                                         <i class='bx bx-bus'></i>PROVEEDOR
                                                     </label>
-                                                    <select class="form-select" name="proveedor" id="proveedor"
-                                                        required>
+                                                    <select class="form-select" name="proveedor" id="proveedor" required>
                                                         <option value="" selected hidden>Seleccione...</option>
                                                         <option value="Piku">Piku</option>
                                                         <option value="Cervalle">Cervalle</option>
@@ -186,29 +183,25 @@ endif;
                                                     <label for="peso" class="form-label fw-bold">
                                                         <i class='bx bx-shield'></i>PESO (KG)
                                                     </label>
-                                                    <input type="number" class="form-control defecto-granja" id="peso"
-                                                        name="peso" step="0.01" placeholder="0" required>
+                                                    <input type="number" class="form-control defecto-granja" id="peso" name="peso" step="0.01" placeholder="0" required>
 
                                                 </div>
                                                 <div class="col-md-2 mt-4">
                                                     <label for="lote" class="form-label fw-bold">
                                                         <i class='bx bx-shield'></i>LOTE PROVEEDOR
                                                     </label>
-                                                    <input type="text" class="form-control defecto-granja" id="lote"
-                                                        name="lote" placeholder="0" required>
+                                                    <input type="text" class="form-control defecto-granja" id="lote" name="lote" placeholder="0" required>
                                                 </div>
-                                                <div class="col-md-2 mt-4">
+                                                <div class="col-md-3 mt-4">
                                                     <label for="fechaV" class="form-label fw-bold">
                                                         <i class='bx bx-shield'></i>FECHA DE VENCIMIENTO
                                                     </label>
-                                                    <input type="date" class="form-control defecto-granja" id="fechaV"
-                                                        name="fechaV" placeholder="0" required>
+                                                    <input type="date" class="form-control defecto-granja" id="fechaV" name="fechaV" placeholder="0" required>
                                                 </div>
                                             </div>
                                         </div>
                                         <!-- ASPECTOS HIGIENICOS SANITARIOS DEL VEHICULO-->
-                                        <div class="section-container"
-                                            style="gap: 2rem; background-color: #b4b4b4; border-left: 5px solid #0d6efd; border-radius: 10px; padding: 1rem; margin-bottom: 1.5rem;">
+                                        <div class="section-container" style="gap: 2rem; background-color: #b4b4b4; border-left: 5px solid #0d6efd; border-radius: 10px; padding: 1rem; margin-bottom: 1.5rem;">
                                             <div class="text-center mb-4">
                                                 <h5 class="bg-light text-dark p-2 rounded d-inline-block">
                                                     <i class='bx bx-error-circle'></i>ASPECTOS HIGIENICOS SANITARIOS DEL
@@ -216,10 +209,9 @@ endif;
                                                 </h5>
                                             </div>
                                             <div class="row g-3 justify-content-center">
-                                                <div class="col-md-4 mt-5 col-lg-2">
+                                                <div class="col-md-4 mt-4 col-lg-2">
                                                     <label for="placa" class="form-label fw-bold">PLACA</label>
-                                                    <input type="text" class="form-control" id="placa" name="placa"
-                                                        placeholder="XXX000" required>
+                                                    <input type="text" class="form-control" id="placa" name="placa" placeholder="XXX000" required>
                                                 </div>
                                                 <div class="col-md-4 mt-4 col-lg-2">
                                                     <label for="thermoking" class="form-label fw-bold">EQUIPO THERMOKING
@@ -262,8 +254,7 @@ endif;
                                             </div>
                                         </div>
                                         <!-- CARACTERISITICAS ORGANELEPTICAS -->
-                                        <div class="section-container"
-                                            style="gap: 2rem; background-color: #b4b4b4; border-left: 5px solid #198754; border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem;">
+                                        <div class="section-container" style="gap: 2rem; background-color: #b4b4b4; border-left: 5px solid #198754; border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem;">
                                             <div class="text-center mb-4">
                                                 <h5 class="bg-light text-dark p-2 rounded d-inline-block">
                                                     <i class='bx bx-cog'></i>CARACTERISTICAS ORGANOLEPTICAS
@@ -310,18 +301,16 @@ endif;
                                                 <div class="col-md-3 mt-4 col-lg-2">
                                                     <label for="presenciaPluma" class="form-label fw-bold">PRESENCIA DE
                                                         PLUMA</label>
-                                                    <input type="text" class="form-control" id="canalViscera"
-                                                        name="presenciaPluma" required>
+                                                    <input type="text" class="form-control" id="canalViscera" name="presenciaPluma" required>
                                                 </div>
                                                 <div class="col-md-3 mt-5 col-lg-2">
                                                     <label for="temperaturaCuarto" class="form-label fw-bold">TC</label>
-                                                    <input type="number" step="0.01" class="form-control"
-                                                        name="temperaturaCuarto" required>
+                                                    <input type="number" step="0.01" class="form-control" name="temperaturaCuarto" required>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="row mt-5">
-                                            <div class="col-md-3 mt-4">
+                                            <div class="col-md-3">
                                                 <label for="loteRecepcion" class="form-label fw-bold">
                                                     <i class='bx bx-home'></i>LOTE DE RECEPCION
                                                 </label>
@@ -330,10 +319,9 @@ endif;
                                             </div>
                                             <div class="col-md-2">
                                                 <label for="aceptacionR" class="form-label fw-bold">
-                                                    <i class='bx bx-bus'></i>ACEPTACION RECHAZO
+                                                    ACEPTACION RECHAZO
                                                 </label>
-                                                <select class="form-select" name="aceptacionR" id="aceptacionR"
-                                                    required>
+                                                <select class="form-select" name="aceptacionR" id="aceptacionR" required>
                                                     <option value="" selected hidden>Seleccione...</option>
                                                     <option value="Aceptacion">Aceptacion</option>
                                                     <option value="Rechazo">Rechazo</option>
@@ -356,15 +344,13 @@ endif;
                                                 <label for="paisOrigen" class="form-label fw-bold">
                                                     <i class='bx bx-shield'></i>PAIS DE ORIGEN
                                                 </label>
-                                                <input type="text" class="form-control" id="paisOrigen"
-                                                    name="paisOrigen" required>
+                                                <input type="text" class="form-control" id="paisOrigen" name="paisOrigen" required>
                                             </div>
                                             <div class="col-md-3 mt-4">
                                                 <label for="consecutivo" class="form-label fw-bold">
                                                     <i class='bx bx-shield'></i>CONSECUTIVO
                                                 </label>
-                                                <input type="number" class="form-control defecto-granja"
-                                                    id="consecutivo" name="consecutivo" placeholder="0" required>
+                                                <input type="number" class="form-control defecto-granja" id="consecutivo" name="consecutivo" placeholder="0" required>
                                             </div>
                                         </div>
                                         <div class="row mt-5">
@@ -372,16 +358,14 @@ endif;
                                                 <label for="correctivas" class="form-label fw-bold">
                                                     <i class='bx bx-shield'></i>ACCIONES CORRECTIVAS
                                                 </label>
-                                                <textarea class="form-control" maxlength="250" name="correctivas"
-                                                    required></textarea>
+                                                <textarea class="form-control" maxlength="250" name="correctivas" required></textarea>
                                             </div>
 
                                             <div class="col-md-6">
                                                 <label for="correctivas" class="form-label fw-bold">
                                                     <i class='bx bx-shield'></i>OBSERVACIONES
                                                 </label>
-                                                <textarea class="form-control" maxlenght="250" name="observaciones"
-                                                    required></textarea>
+                                                <textarea class="form-control" maxlenght="250" name="observaciones" required></textarea>
                                             </div>
                                         </div>
                                         <div>
@@ -391,17 +375,13 @@ endif;
                                                         <label for="verificado" class="form-label fw-bold">
                                                             <i class='bx bx-check-circle'></i> VERIFICADO POR:
                                                         </label>
-                                                        <input type="text" name="verificado" id="verificado"
-                                                            class="form-control" placeholder="Nombre de quien verificó"
-                                                            required>
+                                                        <input type="text" name="verificado" id="verificado" class="form-control" placeholder="Nombre de quien verificó" required>
                                                     </div>
                                                     <div class="col-md-6">
                                                         <label for="aprobo" class="form-label fw-bold">
                                                             <i class='bx bx-check-double'></i> APROBÓ:
                                                         </label>
-                                                        <input type="text" name="aprobo" id="aprobo"
-                                                            class="form-control" placeholder="Nombre de quien aprobó"
-                                                            required>
+                                                        <input type="text" name="aprobo" id="aprobo" class="form-control" placeholder="Nombre de quien aprobó" required>
 
                                                     </div>
                                                 </div>
@@ -411,8 +391,7 @@ endif;
                                     <!-- FIN TAB: FORMATO -->
 
                                     <!-- TAB: CONSULTA -->
-                                    <div class="tab-pane fade" id="consultaMateriaCarnica" role="tabpanel"
-                                        aria-labelledby="controlMateriaCarnica-tab">
+                                    <div class="tab-pane fade" id="consultaMateriaCarnica" role="tabpanel" aria-labelledby="controlMateriaCarnica-tab">
                                         <div class="text-center mb-3">
                                             <button class="btn btn-light btn-sm mb-4 btnCargarMPC" type="button">
                                                 <i class='bx bx-refresh'></i> CARGAR TABLA
@@ -420,8 +399,7 @@ endif;
                                         </div>
 
                                         <div>
-                                            <table class="table table-light table-striped table-hover text-center"
-                                                style="width: 100%;" id="tblMPC">
+                                            <table class="table table-light table-striped table-hover text-center" style="width: 100%;" id="tblMPC">
                                                 <thead>
                                                     <tr>
                                                         <th>#</th>
@@ -490,13 +468,11 @@ endif;
 
                             <div class="col-md-6">
                                 <div class="d-grid gap-2">
-                                    <button type="submit" name="formControlMPC" id="controlEnviar"
-                                        class="btn btn-light btn-lg shadow">
+                                    <button type="submit" name="formControlMPC" id="controlEnviar" class="btn btn-light btn-lg shadow">
                                         <i class='bx bx-send'></i> ENVIAR REPORTE
                                     </button>
 
-                                    <button type="button" class="btn btn-outline-light btn-lg"
-                                        onclick="window.location.href='../mainJefe.php';">
+                                    <button type="button" class="btn btn-outline-light btn-lg" onclick="window.location.href='../mainJefe.php';">
                                         <i class='bx bx-x'></i> CANCELAR
                                     </button>
                                 </div>
@@ -513,8 +489,7 @@ endif;
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
     <script type="text/javascript" src="https://cdn.datatables.net/v/bs5/jszip-2.5.0/dt-1.11.5/datatables.min.js">
     </script>
-    <script type="text/javascript"
-        src="https://cdn.datatables.net/v/bs5/jszip-2.5.0/dt-1.11.5/b-2.2.2/b-colvis-2.2.2/b-html5-2.2.2/b-print-2.2.2/r-2.2.9/sb-1.3.2/sp-2.0.0/datatables.min.js">
+    <script type="text/javascript" src="https://cdn.datatables.net/v/bs5/jszip-2.5.0/dt-1.11.5/b-2.2.2/b-colvis-2.2.2/b-html5-2.2.2/b-print-2.2.2/r-2.2.9/sb-1.3.2/sp-2.0.0/datatables.min.js">
     </script>
     <script src="../JS/reloj.js"></script>
     <script src="../CONTROLTABLAS.JS/FOR-S-CCI-12-02.js?v=<?php echo time(); ?>"></script>
